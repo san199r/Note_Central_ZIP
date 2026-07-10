@@ -1,0 +1,20 @@
+# Disable ModSecurity for NoteCentral APIs to prevent 406 Not Acceptable errors on JSON POST requests
+<IfModule mod_security.c>
+    SecRuleEngine Off
+</IfModule>
+
+# For LiteSpeed Web Server which sometimes uses different rules
+<IfModule mod_env.c>
+    SetEnv MODSEC_BYPASS 1
+</IfModule>
+
+# Prevent caching of index.html
+<FilesMatch "\.(html|htm)$">
+    FileETag None
+    <IfModule mod_headers.c>
+        Header unset ETag
+        Header set Cache-Control "max-age=0, no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "Wed, 11 Jan 1984 05:00:00 GMT"
+    </IfModule>
+</FilesMatch>

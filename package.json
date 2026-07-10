@@ -1,0 +1,21 @@
+{
+  "name": "notecentral-website",
+  "version": "1.0.0",
+  "description": "NoteCentral Mortgage Note Marketplace and Investment Network Website",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite --port 3000 --open --host",
+    "backend": "node server.js",
+    "start": "concurrently \"vite --port 3001 --host\" \"node server.js\"",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "nodemailer": "^6.9.14"
+  },
+  "devDependencies": {
+    "vite": "^5.2.0"
+  }
+}

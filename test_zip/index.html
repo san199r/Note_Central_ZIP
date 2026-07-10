@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoteCentral - Mortgage Note & Real Estate Investment Marketplace</title>
+  <meta name="description" content="America's Marketplace for Real Estate Notes & Mortgage Investments. Connect note buyers, sellers, brokers, lenders, and investors nationwide.">
+  <link rel="stylesheet" href="index.css?v=3">
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- HEADER NAVBAR -->
+    <header class="header" id="main-header">
+      <div class="container navbar">
+        <div class="logo" onclick="switchView('home')" style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+          <!-- Logo Icon -->
+          <div style="position: relative; width: 44px; height: 44px; background: #0B1F3A; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 6px rgba(0,0,0,0.15); flex-shrink: 0; border: 1.5px solid #D4AF37;">
+            <!-- White Notes Sheets -->
+            <div style="position: absolute; width: 16px; height: 22px; background: #fff; border-radius: 2px; top: 8px; left: 8px; border: 1px solid #0B1F3A;"></div>
+            <div style="position: absolute; width: 16px; height: 22px; background: #fff; border-radius: 2px; bottom: 8px; right: 8px; border: 1px solid #0B1F3A; display: flex; flex-direction: column; justify-content: space-around; padding: 3px; box-sizing: border-box;">
+              <!-- Mini Text Lines -->
+              <div style="width: 100%; height: 1.5px; background: #0B1F3A;"></div>
+              <div style="width: 70%; height: 1.5px; background: #0B1F3A;"></div>
+              <div style="width: 80%; height: 1.5px; background: #0B1F3A;"></div>
+            </div>
+            <!-- Gold Checkmark Circle -->
+            <div style="position: absolute; width: 16px; height: 16px; background: #D4AF37; border-radius: 50%; border: 1.5px solid #0B1F3A; bottom: -2px; right: -2px; display: flex; align-items: center; justify-content: center; color: #0B1F3A; font-size: 8px; font-weight: bold; line-height: 1;">
+              ✓
+            </div>
+          </div>
+          <!-- Logo Text -->
+          <div style="display: flex; flex-direction: column; justify-content: center; line-height: 1.15; text-align: left;">
+            <div style="font-family: var(--font-header); font-size: 1.35rem; font-weight: 800;">
+              <span style="color: #ffffff;">Notes</span><span style="color: #D4AF37;">Central</span>
+            </div>
+            <span style="font-size: 0.65rem; color: #cccccc; font-weight: 500; letter-spacing: 0.2px;">Trade notes with confidence.</span>
+          </div>
+        </div>
+        
+        <nav class="nav-menu" id="nav-links">
+          <span class="nav-link active" onclick="switchView('home')" id="link-home">Home</span>
+          <span class="nav-link" onclick="switchView('marketplace')" id="link-marketplace">Browse Notes</span>
+          <span class="nav-link" onclick="switchView('calculator')" id="link-calculator">Note Calculator</span>
+          <span class="nav-link" onclick="switchView('wizard')" id="link-wizard">Sell Your Note</span>
+          <span class="nav-link" onclick="switchView('dashboard')" id="link-dashboard" style="display: none;">My Dashboard</span>
+          <a class="nav-link" href="admin.html" id="link-admin" style="display: none; text-decoration: none;">Admin Console</a>
+          <span class="nav-link" onclick="switchView('contact')" id="link-contact">Contact</span>
+        </nav>
+        
+        <div class="nav-cta">
+          <span class="nav-link" id="nav-login-btn" onclick="openLoginModal()" style="margin-right: 15px; font-weight: 600; font-family: var(--font-header);">Sign In</span>
+          <button class="btn btn-primary btn-sm" id="nav-browse-btn" onclick="switchView('marketplace')">Browse Listings</button>
+        </div>
+
+        <button class="mobile-toggle" onclick="toggleMobileMenu()" id="menu-toggle">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN VIEW PANELS -->
+    <main class="main-content">
+      
+      <!-- ================= HOME VIEW ================= -->
+      <section id="home-view" class="view-panel active">
+        
+        <!-- Hero Section -->
+        <div class="hero">
+          <div class="hero-glow"></div>
+          <div class="container hero-content">
+            <div class="hero-tag">America's Note & Lending Network</div>
+            <h1 class="hero-title">
+              America's Marketplace for <span>Real Estate Notes</span> & Mortgage Investments
+            </h1>
+            <p class="hero-description">
+              Connecting note buyers, note sellers, brokers, lenders, and investors across the United States. 
+              Buy, sell, broker, fund, or invest in real estate assets through one professional platform.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="switchView('wizard')">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                Sell Your Note
+              </button>
+              <button class="btn btn-secondary" onclick="switchView('marketplace')">Browse Notes</button>
+              <button class="btn btn-accent" onclick="switchView('wizard')">Become a Broker</button>
+            </div>
+            
+            <div class="hero-features">
+              <div class="hero-feature-item">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                Buy
+              </div>
+              <div class="hero-feature-item">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                Sell
+              </div>
+              <div class="hero-feature-item">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                Broker
+              </div>
+              <div class="hero-feature-item">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                Fund
+              </div>
+              <div class="hero-feature-item">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                Invest
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Platform Statistics Section -->
+        <div class="stats-section">
+          <div class="container">
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-number" data-target="1540" data-prefix="" data-suffix="+">0</div>
+                <div class="stat-label">Active Buyers</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number" data-target="850" data-prefix="" data-suffix="+">0</div>
+                <div class="stat-label">Verified Sellers</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number" data-target="120" data-prefix="$" data-suffix="M+">0</div>
+                <div class="stat-label">Sales Volume Done</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trusted Partner Section -->
+        <div class="trusted-partner">
+          <div class="container">
+            <h2 style="font-size: 1.5rem; margin-bottom: 12px; letter-spacing: 0.05em; text-transform: uppercase;">Trusted Marketplace & Network</h2>
+            <p class="partner-text">
+              Whether you're selling a performing note, buying discounted mortgage notes, raising capital, or looking for qualified buyers, NoteCentral brings the right people together through one professional platform. We help investors, brokers, note holders, and private lenders close more deals with confidence.
+            </p>
+          </div>
+        </div>
+
+        <!-- Services Section -->
+        <div class="section">
+          <div class="container">
+            <div style="text-align: center; max-width: 600px; margin: 0 auto 40px auto;">
+              <h2>Our Core Offerings</h2>
+              <p>Explore our comprehensive suite of solutions tailored for mortgage note professionals and private lenders.</p>
+            </div>
+            
+            <div class="grid-3">
+              <div class="card-glass" onclick="switchView('wizard')">
+                <div class="card-icon">
+                  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h3>Sell Your Mortgage Note</h3>
+                <p>Turn your seller-financed, performing, or non-performing note into cash with competitive offers from qualified buyers in our network.</p>
+              </div>
+
+              <div class="card-glass" onclick="switchView('marketplace')">
+                <div class="card-icon">
+                  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </div>
+                <h3>Buy Mortgage Notes</h3>
+                <p>Browse and perform diligence on verified residential, commercial, land, and seller-financed notes from across the United States.</p>
+              </div>
+
+              <div class="card-glass" onclick="switchView('wizard')">
+                <div class="card-icon">
+                  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                </div>
+                <h3>Note Brokerage</h3>
+                <p>Need help finding a buyer or seller? Connect with licensed note professionals and brokers nationwide to facilitate your transaction.</p>
+              </div>
+
+              <div class="card-glass" onclick="switchView('calculator')">
+                <div class="card-icon">
+                  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 11h.01M12 7h.01M15 11h.01M3 12a9 9 0 1118 0 9 9 0 01-18 0z" />
+                  </svg>
+                </div>
+                <h3>Private Lending Solver</h3>
+                <p>Evaluate business-purpose funding options for real estate investors including fix-and-flip, rental, BRRRR, and land projects.</p>
+              </div>
+
+              <div class="card-glass" onclick="switchView('marketplace')">
+                <div class="card-icon">
+                  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                  </svg>
+                </div>
+                <h3>Investor Network Portal</h3>
+                <p>Join a nationwide database of institutional note buyers, asset managers, private lenders, family offices, and developers.</p>
+              </div>
+
+              <div class="card-glass" onclick="switchView('calculator')">
+                <div class="card-icon">
+                  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                </div>
+                <h3>Analytical Calculators</h3>
+                <p>Evaluate yield spreads, discounted note pricing, remaining amortization schedules, and loan portfolios on the fly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why Choose NoteCentral -->
+        <div class="section" style="background: rgba(15, 23, 42, 0.02); border-top: 1px solid var(--border-color);">
+          <div class="container">
+            <div class="grid-2" style="align-items: center; margin-top: 0;">
+              <div>
+                <h2>Why Choose NoteCentral</h2>
+                <p style="margin-bottom: 24px;">We combine institutional-grade technology with extensive mortgage note experience to deliver a friction-free listing, analysis, and closing experience.</p>
+                
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                  <div class="badge-item">
+                    <svg class="badge-icon" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                    <strong>Nationwide Network:</strong> Access note holders, private lenders, and accredited buyers in all 50 states.
+                  </div>
+                  <div class="badge-item">
+                    <svg class="badge-icon" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                    <strong>Verified Opportunities:</strong> Documentation is pre-screened before listing to save underwriting time.
+                  </div>
+                  <div class="badge-item">
+                    <svg class="badge-icon" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                    <strong>Fast Communication:</strong> Initiate chats, submit secure bids, and coordinate with escrow partners directly.
+                  </div>
+                  <div class="badge-item">
+                    <svg class="badge-icon" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                    <strong>Industry Experience:</strong> Focused exclusively on debt instruments, seller financing, and private credit.
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="card-glass" style="border-left: 4px solid var(--primary);">
+                  <h3 style="margin-bottom: 16px; color: var(--primary);">What Makes Us Different</h3>
+                  <ul style="display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem;">
+                    <li style="display: flex; gap: 10px;">✔ Large Nationwide Investor Network</li>
+                    <li style="display: flex; gap: 10px;">✔ Direct Buyer Connections without Intermediaries</li>
+                    <li style="display: flex; gap: 10px;">✔ Residential, Commercial, and Land Notes</li>
+                    <li style="display: flex; gap: 10px;">✔ Performing & Non-Performing Notes Supported</li>
+                    <li style="display: flex; gap: 10px;">✔ Seller Financing Specialists and Boarding Intake</li>
+                    <li style="display: flex; gap: 10px;">✔ Private Lending Solutions for Developers</li>
+                    <li style="display: flex; gap: 10px;">✔ Fast Response Times & Dedicated Transaction Managers</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Who We Work With -->
+        <div class="section" style="border-top: 1px solid var(--border-color);">
+          <div class="container">
+            <div style="text-align: center; max-width: 600px; margin: 0 auto 40px auto;">
+              <h2>Who We Work With</h2>
+              <p>NoteCentral connects the entire mortgage note and real estate credit ecosystem.</p>
+            </div>
+            
+            <div class="tag-container" style="justify-content: center; max-width: 900px; margin: 0 auto;">
+              <span class="tag-bubble">Private Note Holders</span>
+              <span class="tag-bubble">Real Estate Investors</span>
+              <span class="tag-bubble">Mortgage Note Buyers</span>
+              <span class="tag-bubble">Note Brokers</span>
+              <span class="tag-bubble">Private Lenders</span>
+              <span class="tag-bubble">Land Developers</span>
+              <span class="tag-bubble">Banks & Credit Unions</span>
+              <span class="tag-bubble">Hedge Funds</span>
+              <span class="tag-bubble">Family Offices</span>
+              <span class="tag-bubble">Loan Servicers</span>
+              <span class="tag-bubble">Attorneys</span>
+              <span class="tag-bubble">Title Companies</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Our Process -->
+        <div class="section" style="background: rgba(15, 23, 42, 0.02); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+          <div class="container">
+            <div style="text-align: center; max-width: 600px; margin: 0 auto 20px auto;">
+              <h2>Our Simple Process</h2>
+              <p>How we help you go from submission to close efficiently.</p>
+            </div>
+            
+            <div class="process-steps">
+              <div class="process-card">
+                <span class="process-step-num">1</span>
+                <h3>Submit Opportunity</h3>
+                <p>Provide key terms about your note, investment property, or funding request using our intake wizard.</p>
+              </div>
+
+              <div class="process-card">
+                <span class="process-step-num">2</span>
+                <h3>Review & Evaluation</h3>
+                <p>Our network and tools automatically verify collateral files and format parameters for listing.</p>
+              </div>
+
+              <div class="process-card">
+                <span class="process-step-num">3</span>
+                <h3>Receive Offers</h3>
+                <p>Qualified buyers and institutional note investors submit competitive offers via our secure bidding tool.</p>
+              </div>
+
+              <div class="process-card">
+                <span class="process-step-num">4</span>
+                <h3>Close the Transaction</h3>
+                <p>Complete closing using trusted attorneys, licensed escrow companies, or servicing partners.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Industries We Serve -->
+        <div class="section">
+          <div class="container">
+            <div class="grid-2" style="align-items: center; margin-top: 0;">
+              <div>
+                <h2>Asset Classes &amp; Industries We Serve</h2>
+                <p style="margin-bottom: 24px;">Whether you deal in traditional residential first liens or complex commercial land contracts, NoteCentral accommodates all key debt structures.</p>
+                <div class="tag-container">
+                  <span class="tag-bubble">Residential Real Estate</span>
+                  <span class="tag-bubble">Commercial Real Estate</span>
+                  <span class="tag-bubble">Land Investments</span>
+                  <span class="tag-bubble">Mobile Home Notes</span>
+                  <span class="tag-bubble">Multifamily Properties</span>
+                  <span class="tag-bubble">Seller Financing</span>
+                  <span class="tag-bubble">Private Lending</span>
+                  <span class="tag-bubble">Real Estate Development</span>
+                </div>
+              </div>
+              <div>
+                <div class="card-glass" style="background: rgba(37, 99, 235, 0.02); border-color: rgba(37, 99, 235, 0.1);">
+                  <h3 style="color: var(--primary); margin-bottom: 12px;">Ready to Get Started?</h3>
+                  <p style="margin-bottom: 24px; font-size: 0.95rem;">Join America's leading note investment and credit marketplace today. Create listings, price deals, or contact our support team.</p>
+                  <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <button class="btn btn-primary" onclick="switchView('wizard')">Sell Your Note</button>
+                    <button class="btn btn-secondary" onclick="switchView('marketplace')">Buy Notes</button>
+                    <button class="btn btn-secondary" onclick="switchView('contact')">Contact Us</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= MARKETPLACE VIEW ================= -->
+      <section id="marketplace-view" class="view-panel">
+        <div class="container section">
+          <div style="margin-bottom: 32px;">
+            <h2>Mortgage Note Marketplace</h2>
+            <p>Search and filter real estate notes for sale across the United States. Submit offers directly to sellers.</p>
+          </div>
+
+          <div class="marketplace-layout">
+            
+            <!-- Filters Sidebar -->
+            <aside class="marketplace-filters">
+              <div class="filter-group">
+                <label class="filter-label" for="search-state">Search State</label>
+                <div class="search-input-wrapper">
+                  <span class="search-icon">
+                    <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                  </span>
+                  <input type="text" id="search-state" class="search-input" placeholder="e.g. Florida, TX, OH..." oninput="filterNotes()">
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="filter-status">Note Status</label>
+                <select id="filter-status" class="filter-select" onchange="filterNotes()">
+                  <option value="all">All Statuses</option>
+                  <option value="both">Both (Performing & Non-Performing)</option>
+                  <option value="performing">Performing</option>
+                  <option value="non-performing">Non-Performing</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="filter-lien">Lien Position</label>
+                <select id="filter-lien" class="filter-select" onchange="filterNotes()">
+                  <option value="all">All Positions</option>
+                  <option value="1st">1st Position</option>
+                  <option value="2nd">2nd Position</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="filter-type">Property Type</label>
+                <select id="filter-type" class="filter-select" onchange="filterNotes()">
+                  <option value="all">All Types</option>
+                  <option value="Residential">Residential</option>
+                  <option value="Commercial">Commercial</option>
+                  <option value="Land">Land</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label">Max Asking Price</label>
+                <div class="slider-container">
+                  <input type="range" id="filter-price" class="range-slider" min="10000" max="600000" step="10000" value="600000" oninput="updatePriceSlider(this.value)">
+                  <div class="slider-value">
+                    <span>$10,000</span>
+                    <span id="price-slider-display" style="font-weight: 700; color: var(--primary);">$600,000</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label">Min Desired Yield</label>
+                <div class="slider-container">
+                  <input type="range" id="filter-yield" class="range-slider" min="4" max="25" step="0.5" value="4" oninput="updateYieldSlider(this.value)">
+                  <div class="slider-value">
+                    <span>4.0%</span>
+                    <span id="yield-slider-display" style="font-weight: 700; color: var(--primary);">4.0%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label">Min Interest Rate</label>
+                <div class="slider-container">
+                  <input type="range" id="filter-rate" class="range-slider" min="0" max="15" step="0.25" value="0" oninput="updateRateSlider(this.value)">
+                  <div class="slider-value">
+                    <span>0.0%</span>
+                    <span id="rate-slider-display" style="font-weight: 700; color: var(--primary);">0.00%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label">Max UPB</label>
+                <div class="slider-container">
+                  <input type="range" id="filter-upb" class="range-slider" min="10000" max="600000" step="10000" value="600000" oninput="updateUpbSlider(this.value)">
+                  <div class="slider-value">
+                    <span>$10,000</span>
+                    <span id="upb-slider-display" style="font-weight: 700; color: var(--primary);">$600,000</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label">Max LTV (%)</label>
+                <div class="slider-container">
+                  <input type="range" id="filter-ltv" class="range-slider" min="10" max="100" step="1" value="100" oninput="updateLtvSlider(this.value)">
+                  <div class="slider-value">
+                    <span>10%</span>
+                    <span id="ltv-slider-display" style="font-weight: 700; color: var(--primary);">100%</span>
+                  </div>
+                </div>
+              </div>
+
+              <button class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 10px;" onclick="resetFilters()">Reset Filters</button>
+            </aside>
+
+            <!-- Listings Results Area -->
+            <div>
+              <div class="listings-header">
+                <div class="listings-count">
+                  Showing <span id="notes-count-display">0</span> Notes
+                </div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary);">
+                  Sorting: <strong style="color: var(--text-main);">Newest First</strong>
+                </div>
+              </div>
+
+              <!-- Notes Grid -->
+              <div class="listings-grid" id="listings-container">
+                <!-- Dynamically rendered via JS -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= NOTE CALCULATOR VIEW ================= -->
+      <section id="calculator-view" class="view-panel">
+        <div class="container section">
+          <div style="margin-bottom: 32px;">
+            <h2>Note Deal Analyzer</h2>
+            <p>Perform key mathematical loan calculations. Solves for either **Purchase Price** or **Expected Yield**.</p>
+          </div>
+
+          <div class="calc-layout">
+            
+            <!-- Calculator Input Panel -->
+            <div class="calc-panel">
+              <div class="solve-switch">
+                <button class="solve-btn active" id="solve-price-tab" onclick="setSolveMode('price')">Solve for Price</button>
+                <button class="solve-btn" id="solve-yield-tab" onclick="setSolveMode('yield')">Solve for Yield</button>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="calc-upb">Unpaid Principal Balance (UPB)</label>
+                <div class="input-group">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="calc-upb" class="input-field" value="125000" oninput="calculateNote()">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="calc-rate">Note Interest Rate</label>
+                <div class="input-group has-suffix">
+                  <input type="number" id="calc-rate" class="input-field" value="7.5" step="0.1" oninput="calculateNote()">
+                  <span class="input-suffix">%</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="calc-term">Remaining Term (Months)</label>
+                <div class="input-group">
+                  <input type="number" id="calc-term" class="input-field" value="240" oninput="calculateNote()">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="calc-payment">Monthly P&amp;I Payment</label>
+                <div class="input-group">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="calc-payment" class="input-field" value="1008" oninput="calculateNote()">
+                </div>
+                <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 4px;">Leave standard or adjust for custom amortizations.</span>
+              </div>
+
+              <!-- Input for Price solver -->
+              <div class="form-group" id="input-group-yield">
+                <label class="form-label" for="calc-desired-yield">Desired Yield</label>
+                <div class="input-group has-suffix">
+                  <input type="number" id="calc-desired-yield" class="input-field" value="11.5" step="0.1" oninput="calculateNote()">
+                  <span class="input-suffix">%</span>
+                </div>
+              </div>
+
+              <!-- Input for Yield solver -->
+              <div class="form-group" id="input-group-price" style="display: none;">
+                <label class="form-label" for="calc-purchase-price">Purchase Price</label>
+                <div class="input-group">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="calc-purchase-price" class="input-field" value="95000" oninput="calculateNote()">
+                </div>
+              </div>
+            </div>
+
+            <!-- Calculator Results Panel -->
+            <div class="calc-results">
+              <h3 style="margin-bottom: 24px;">Deal Pricing Summary</h3>
+              
+              <div class="results-grid">
+                <div class="result-card">
+                  <span class="metric-label" id="result-primary-label">Calculated Purchase Price</span>
+                  <div class="value" id="result-primary-val">$0.00</div>
+                </div>
+
+                <div class="result-card">
+                  <span class="metric-label" id="result-secondary-label">Discount from UPB</span>
+                  <div class="value blue" id="result-secondary-val">$0.00</div>
+                </div>
+              </div>
+
+              <div class="visualization-box">
+                <div class="visual-title">Investment Cash Flow Split</div>
+                <div class="chart-placeholder" id="chart-bars-wrapper">
+                  <!-- Visual Chart Bars generated via JS -->
+                </div>
+                <div class="chart-labels">
+                  <span>Investment (Price)</span>
+                  <span>Yield/Discount Value</span>
+                </div>
+              </div>
+
+              <div style="margin-top: 24px; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+                <span style="color: var(--primary); font-weight: 700;">Note Analysis Tip:</span> Buying notes at a discount increases your yield relative to the note's original interest rate. Use the pricing tool to negotiate discount rates that match your investment requirements.
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SUBMISSION WIZARD ================= -->
+      <section id="wizard-view" class="view-panel">
+        <div class="container section">
+          
+          <div class="wizard-layout">
+            <div style="text-align: center; margin-bottom: 32px;">
+              <h2>Submit Your Deal Opportunity</h2>
+              <p>List your mortgage note or request private lending/broker placement details.</p>
+            </div>
+
+            <!-- Steps Progress Tracker -->
+            <div class="wizard-progress">
+              <div class="wizard-progress-bar" id="wizard-progress-bar"></div>
+              
+              <div class="progress-step active" id="step-dot-1">
+                <div class="step-circle">1</div>
+                <span class="step-label">Contact Details</span>
+              </div>
+              <div class="progress-step" id="step-dot-2">
+                <div class="step-circle">2</div>
+                <span class="step-label">Note Terms</span>
+              </div>
+              <div class="progress-step" id="step-dot-3">
+                <div class="step-circle">3</div>
+                <span class="step-label">Documents</span>
+              </div>
+              <div class="progress-step" id="step-dot-4">
+                <div class="step-circle">4</div>
+                <span class="step-label">Status</span>
+              </div>
+            </div>
+
+            <!-- Form Form -->
+            <form id="wizard-form" onsubmit="event.preventDefault();">
+              
+              <!-- STEP 1: Contact Details -->
+              <div class="wizard-section active" id="wizard-step-1">
+                <h3>Step 1: Onboarding Contact Profile</h3>
+                
+                <div class="form-group">
+                  <label class="form-label" for="wiz-name">Full Name *</label>
+                  <input type="text" id="wiz-name" class="input-field" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="wiz-email">Email Address *</label>
+                  <input type="email" id="wiz-email" class="input-field" placeholder="johndoe@example.com" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="wiz-role">Your Industry Role</label>
+                  <select id="wiz-role" class="filter-select">
+                    <option value="Private Note Holder">Private Note Holder</option>
+                    <option value="Real Estate Investor">Real Estate Investor</option>
+                    <option value="Note Broker">Note Broker / Professional</option>
+                    <option value="Private Lender">Private Lender</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- STEP 2: Note Terms -->
+              <div class="wizard-section" id="wizard-step-2">
+                <h3>Step 2: Note Core Parameters</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+                  <div class="form-group">
+                    <label class="form-label" for="wiz-state">Property State *</label>
+                    <input type="text" id="wiz-state" class="input-field" placeholder="e.g. Florida, TX..." required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="wiz-prop-type">Property Type</label>
+                    <select id="wiz-prop-type" class="filter-select">
+                      <option value="Residential">Residential Single Family</option>
+                      <option value="Commercial">Commercial / Retail</option>
+                      <option value="Land">Land / Lot</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="wiz-status">Note Performance Status</label>
+                  <select id="wiz-status" class="filter-select">
+                    <option value="performing">Performing (Paying regularly)</option>
+                    <option value="non-performing">Non-Performing (Delinquent/Default)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="wiz-lien">Lien Position *</label>
+                  <select id="wiz-lien" class="filter-select">
+                    <option value="1st">1st Lien (Primary Position)</option>
+                    <option value="2nd">2nd Lien (Junior Position)</option>
+                  </select>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="wiz-upb">UPB ($) *</label>
+                    <input type="number" id="wiz-upb" class="input-field" value="100000" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="wiz-rate">Interest Rate (%) *</label>
+                    <input type="number" id="wiz-rate" class="input-field" value="8.0" step="0.1">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="wiz-ltv">LTV (%) *</label>
+                    <input type="number" id="wiz-ltv" class="input-field" value="70" min="1" max="100">
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="wiz-asking">Asking Price ($)</label>
+                    <input type="number" id="wiz-asking" class="input-field" value="85000">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="wiz-term">Remaining Term (Mo)</label>
+                    <input type="number" id="wiz-term" class="input-field" value="300">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="wiz-payment">P&amp;I Payment ($)</label>
+                    <input type="number" id="wiz-payment" class="input-field" value="733">
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 3: Collateral Documents -->
+              <div class="wizard-section" id="wizard-step-3">
+                <h3>Step 3: Document Verification (Mock)</h3>
+                <p style="margin-bottom: 20px;">Upload file records to verify the note collateral. This unlocks verified badges in the marketplace.</p>
+                
+                <div class="file-upload-drag" onclick="triggerFileSelect()">
+                  <div class="upload-icon">
+                    <svg width="40" height="40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                  </div>
+                  <strong style="display: block; margin-bottom: 4px;">Drag &amp; Drop Collateral Files</strong>
+                  <span style="font-size: 0.8rem; color: var(--text-muted);">Supports PDF, PNG, JPG, XLS (Max 15MB)</span>
+                  <input type="file" id="wiz-file-input" style="display: none;" multiple onchange="handleFileSelect(event)">
+                </div>
+
+                <div class="file-list" id="wiz-file-list">
+                  <!-- File items show up here -->
+                </div>
+              </div>
+
+              <!-- STEP 4: Submit Success -->
+              <div class="wizard-section" id="wizard-step-4">
+                <div class="wizard-success">
+                  <div class="success-icon">✓</div>
+                  <h3>Note Successfully Listed!</h3>
+                  <p id="wizard-success-msg" style="max-width: 500px; margin: 12px auto; color: var(--text-secondary);">
+                    Your mortgage note has been formatted and submitted. It is now listed in the live NoteCentral marketplace.
+                  </p>
+                  
+                  <div class="success-btn-group">
+                    <button type="button" class="btn btn-primary" onclick="goToListedNote()">View in Marketplace</button>
+                    <button type="button" class="btn btn-secondary" onclick="restartWizard()">List Another Note</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action buttons -->
+              <div class="wizard-actions" id="wiz-actions-panel">
+                <button type="button" class="btn btn-secondary" id="wiz-prev-btn" onclick="wizardStepBack()" style="visibility: hidden;">Back</button>
+                <button type="button" class="btn btn-primary" id="wiz-next-btn" onclick="wizardStepNext()">Next</button>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+      </section>
+      <!-- ================= USER PORTAL DASHBOARD VIEW ================= -->
+      <section id="dashboard-view" class="view-panel">
+        <div class="container section" style="padding-top: 40px; padding-bottom: 40px;">
+          
+          <!-- Portal Header -->
+          <div class="portal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color);">
+            <div>
+              <h1 id="portal-title" style="font-family: var(--font-header); font-size: 2rem;">User Dashboard</h1>
+              <p id="portal-subtitle" style="color: var(--text-secondary); margin-top: 4px;">Manage your note marketplace activity</p>
+            </div>
+            <div>
+              <span id="portal-role-badge" class="badge" style="font-size: 0.8rem; padding: 6px 12px; font-weight: 700; border-radius: 20px; background-color: var(--primary-light); color: var(--primary);">Role</span>
+            </div>
+          </div>
+          
+          <!-- Portal Metrics Grid -->
+          <div class="portal-metrics-grid" id="portal-metrics" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 32px;">
+            <!-- Rendered dynamically -->
+          </div>
+          
+          <!-- Portal Panels Layout (Left 2/3 main tables, Right 1/3 tools/actions) -->
+          <div class="portal-workspace-layout" style="display: grid; grid-template-columns: 2fr 1fr; gap: 32px;">
+            
+            <!-- Left Side: Activity/Data Tables -->
+            <div class="portal-main-area" style="display: flex; flex-direction: column; gap: 24px;">
+              <div class="card-glass" style="padding: 24px; box-shadow: var(--shadow-sm); border-radius: var(--radius-md);">
+                <h3 id="portal-table-title-1" style="font-family: var(--font-header); margin-bottom: 16px;">Primary Activity</h3>
+                <div id="portal-table-container-1" style="overflow-x: auto;">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+              
+              <div class="card-glass" style="padding: 24px; box-shadow: var(--shadow-sm); border-radius: var(--radius-md);">
+                <h3 id="portal-table-title-2" style="font-family: var(--font-header); margin-bottom: 16px;">Secondary Activity</h3>
+                <div id="portal-table-container-2" style="overflow-x: auto;">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+            </div>
+            
+            <!-- Right Side: Tools & Actions -->
+            <div class="portal-sidebar-area" style="display: flex; flex-direction: column; gap: 24px;">
+              <div class="card-glass" id="portal-quick-actions-card" style="padding: 24px; box-shadow: var(--shadow-sm); border-radius: var(--radius-md);">
+                <h3 style="font-family: var(--font-header); margin-bottom: 16px;">Quick Actions</h3>
+                <div id="portal-actions-container" style="display: flex; flex-direction: column; gap: 12px;">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+              
+              <div class="card-glass" id="portal-resources-card" style="padding: 24px; box-shadow: var(--shadow-sm); border-radius: var(--radius-md);">
+                <h3 id="portal-widget-title" style="font-family: var(--font-header); margin-bottom: 16px;">Resources & Tools</h3>
+                <div id="portal-widget-container">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+
+              <!-- Dedicated Right-Side Chat Panel -->
+              <div class="card-glass" id="portal-chat-panel" style="padding: 24px; box-shadow: var(--shadow-sm); border-radius: var(--radius-md); display: none; flex-direction: column; height: 540px; min-height: 540px;">
+                <h3 id="portal-chat-title" style="font-family: var(--font-header); margin-bottom: 12px; font-size: 1.1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+                  <span>Negotiation Console</span> 
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span id="portal-chat-status" class="portal-status-badge active" style="font-size: 0.65rem; display: none;">Live Chat</span>
+                    <button onclick="closePortalChat()" style="font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--text-secondary); background:none; border:none; padding:0 4px;">&times;</button>
+                  </div>
+                </h3>
+                <div id="portal-chat-messages" style="flex-grow: 1; overflow-y: auto; margin-bottom: 12px; padding: 12px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.85rem; background-color: #f1f5f9; display: flex; flex-direction: column; gap: 10px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);">
+                  <div style="text-align: center; color: var(--text-secondary); padding-top: 180px; font-size: 0.82rem;">
+                    Select an active negotiation from your list to open direct chat.
+                  </div>
+                </div>
+                <div id="portal-chat-input-area" style="display: none; gap: 8px; align-items: center;">
+                  <input type="text" id="portal-chat-input" class="input-field" placeholder="Type direct message..." style="flex-grow: 1; font-size: 0.85rem; padding: 8px 12px; border-radius: var(--radius-sm);">
+                  <button class="btn btn-primary btn-sm" id="portal-chat-send-btn" onclick="sendPortalChatMsg()" style="padding: 8px 16px; font-size: 0.82rem; height: 36px; border-radius: var(--radius-sm);">Send</button>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+          
+        </div>
+      </section>
+
+
+
+      <!-- ================= CONTACT VIEW ================= -->
+      <section id="contact-view" class="view-panel">
+        <div class="container section">
+          
+          <div class="contact-layout">
+            
+            <div class="contact-info">
+              <div>
+                <h2>Let's Talk Notes</h2>
+                <p>Connect with a debt instrument advisor or schedule a consultation regarding your note portfolio.</p>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-icon">
+                  <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 00.996.808H12m1 0h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 00.996.808H19m0 0a2 2 0 01-2 2h-3.28a1 1 0 01-.94-.725l-.548-2.2a1 1 0 00-.996-.808H12m-1 0H7.72a1 1 0 00-.94.725l-.548 2.2a1 1 0 01-.996.808H3" />
+                  </svg>
+                </div>
+                <div class="contact-item-content">
+                  <h3>Phone Support</h3>
+                  <p style="color: var(--primary); font-weight: 700; font-size: 1.15rem;">(610) 202-9306</p>
+                  <p>Mon - Fri, 9:00 AM - 6:00 PM EST</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-icon">
+                  <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div class="contact-item-content">
+                  <h3>Email Communications</h3>
+                  <p style="color: var(--primary); font-weight: 700; font-size: 1.15rem; cursor: pointer;" onclick="document.getElementById('contact-name').focus();">atchuta@realsupermarket.com</p>
+                  <p>All listings and diligence inquiries</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-icon">
+                  <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div class="contact-item-content">
+                  <h3>Corporate Office Address</h3>
+                  <p style="font-weight: 600;">NoteCentral HQ</p>
+                  <p>100 Market Street, Suite 400<br>Philadelphia, PA 19106</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Form Box -->
+            <div class="contact-form-wrapper">
+              <form class="contact-form" id="main-contact-form" onsubmit="handleContactSubmit(event)">
+                <h3>Send Us a Message</h3>
+                
+                <div class="form-group">
+                  <label class="form-label" for="contact-name">Your Name</label>
+                  <input type="text" id="contact-name" class="input-field" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact-email">Email Address</label>
+                  <input type="email" id="contact-email" class="input-field" placeholder="john@example.com" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact-phone">Phone Number</label>
+                  <input type="tel" id="contact-phone" class="input-field" placeholder="(555) 555-5555">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact-msg">Opportunity / Message</label>
+                  <textarea id="contact-msg" class="input-field" placeholder="I would like to discuss selling a note portfolio of $250k UPB..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Message</button>
+              </form>
+              <div id="contact-success-msg" style="display: none; text-align: center; padding: 20px;" class="card-glass">
+                <span class="success-icon" style="width: 48px; height: 48px; font-size: 1.5rem; margin-bottom: 12px;">✓</span>
+                <h4 style="margin-bottom: 6px;">Message Received</h4>
+                <p>An advisor will contact you within 2 business hours.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        
+        <div class="footer-about">
+          <div class="logo" style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <!-- Logo Icon -->
+            <div style="position: relative; width: 44px; height: 44px; background: #0B1F3A; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 6px rgba(0,0,0,0.15); flex-shrink: 0; border: 1.5px solid #D4AF37;">
+              <!-- White Notes Sheets -->
+              <div style="position: absolute; width: 16px; height: 22px; background: #fff; border-radius: 2px; top: 8px; left: 8px; border: 1px solid #0B1F3A;"></div>
+              <div style="position: absolute; width: 16px; height: 22px; background: #fff; border-radius: 2px; bottom: 8px; right: 8px; border: 1px solid #0B1F3A; display: flex; flex-direction: column; justify-content: space-around; padding: 3px; box-sizing: border-box;">
+                <!-- Mini Text Lines -->
+                <div style="width: 100%; height: 1.5px; background: #0B1F3A;"></div>
+                <div style="width: 70%; height: 1.5px; background: #0B1F3A;"></div>
+                <div style="width: 80%; height: 1.5px; background: #0B1F3A;"></div>
+              </div>
+              <!-- Gold Checkmark Circle -->
+              <div style="position: absolute; width: 16px; height: 16px; background: #D4AF37; border-radius: 50%; border: 1.5px solid #0B1F3A; bottom: -2px; right: -2px; display: flex; align-items: center; justify-content: center; color: #0B1F3A; font-size: 8px; font-weight: bold; line-height: 1;">
+                ✓
+              </div>
+            </div>
+            <!-- Logo Text -->
+            <div style="font-family: var(--font-header); font-size: 1.35rem; font-weight: 800; line-height: 1.15;">
+              <span style="color: #ffffff;">Notes</span><span style="color: #D4AF37;">Central</span>
+            </div>
+          </div>
+          <p>America's Marketplace for Real Estate Notes & Mortgage Investments. Connecting debt capital and verified credit assets.</p>
+          <div style="font-weight: 700; color: #ffffff;">Buy • Sell • Broker • Fund • Invest</div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Services</h4>
+          <div class="footer-links">
+            <span class="footer-link nav-link" onclick="switchView('wizard')">Sell Your Note</span>
+            <span class="footer-link nav-link" onclick="switchView('marketplace')">Buy Mortgage Notes</span>
+            <span class="footer-link nav-link" onclick="switchView('wizard')">Note Brokerage</span>
+            <span class="footer-link nav-link" onclick="switchView('calculator')">Private Lending</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Marketplace</h4>
+          <div class="footer-links">
+            <span class="footer-link nav-link" onclick="switchView('marketplace')">Performing Notes</span>
+            <span class="footer-link nav-link" onclick="switchView('marketplace')">Non-Performing Notes</span>
+            <span class="footer-link nav-link" onclick="switchView('calculator')">Pricing Calculator</span>
+            <span class="footer-link nav-link" onclick="switchView('wizard')">Become a Broker</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Get in Touch</h4>
+          <div class="footer-links">
+            <a href="tel:6102029306" class="footer-link">📞 (610) 202-9306</a>
+            <a href="mailto:atchuta@realsupermarket.com" class="footer-link">📧 atchuta@realsupermarket.com</a>
+            <span class="footer-link nav-link" onclick="switchView('contact')">Office Location</span>
+            <span class="footer-link nav-link" onclick="switchView('contact')">Send Message</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="container footer-bottom">
+        <div>&copy; 2026 NoteCentral. All rights reserved.</div>
+        <div style="display: flex; gap: 24px;">
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= MODALS ================= -->
+    
+    <!-- DETAIL SHEET MODAL -->
+    <div class="modal-overlay" id="detail-modal">
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeModal('detail-modal')">&times;</button>
+        <h3 id="det-headline" style="margin-bottom: 8px;">Note Details Overview</h3>
+        <span id="det-badge" class="note-badge" style="margin-bottom: 24px; display: inline-block;">Performing</span>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;" class="card-glass">
+          <div>
+            <span class="metric-label">Unpaid Balance (UPB)</span>
+            <h4 id="det-upb" style="font-size: 1.3rem;">$120,000</h4>
+          </div>
+          <div>
+            <span class="metric-label">Asking Price</span>
+            <h4 id="det-price" style="font-size: 1.3rem; color: var(--primary);">$98,000</h4>
+          </div>
+          <div>
+            <span class="metric-label">Interest Rate</span>
+            <h4 id="det-rate" style="font-size: 1.3rem;">8.5%</h4>
+          </div>
+          <div>
+            <span class="metric-label">Calculated Yield</span>
+            <h4 id="det-yield" style="font-size: 1.3rem; color: var(--accent-blue);">11.2%</h4>
+          </div>
+          <div>
+            <span class="metric-label">Remaining Term</span>
+            <h4 id="det-term" style="font-size: 1.3rem;">240 Months</h4>
+          </div>
+          <div>
+            <span class="metric-label">Lien Position</span>
+            <h4 id="det-lien" style="font-size: 1.3rem;">1st Position</h4>
+          </div>
+          <div>
+            <span class="metric-label">Loan to Value (LTV)</span>
+            <h4 id="det-ltv" style="font-size: 1.3rem;">70%</h4>
+          </div>
+          <div>
+            <span class="metric-label">Property Type</span>
+            <h4 id="det-type" style="font-size: 1.3rem;">Residential</h4>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <h4 style="margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px;">Asset Collateral Diligence Checklist</h4>
+          
+          <div style="display: flex; flex-direction: column; gap: 10px;" id="det-docs-list">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button class="btn btn-primary" id="det-offer-btn" style="flex: 1; min-width: 120px;">Chat with Seller</button>
+          <button class="btn btn-secondary" id="det-calc-btn" style="flex: 1; min-width: 120px; border-color: var(--accent-blue); color: var(--accent-blue);">Analyze Deal</button>
+          <button class="btn btn-secondary" onclick="closeModal('detail-modal')" style="flex: 1; min-width: 120px;">Close Sheet</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BIDDING SIMULATION MODAL -->
+    <div class="modal-overlay" id="bidding-modal">
+      <div class="modal-content" style="max-width: 500px;">
+        <button class="modal-close" onclick="closeBiddingModal()">&times;</button>
+        <h3>Negotiation Console <span id="chat-status-badge" class="portal-status-badge pending" style="font-size: 0.65rem; margin-left: 8px; vertical-align: middle; display: none;">Awaiting Offer</span></h3>
+        <p style="font-size: 0.85rem;" id="bid-subheading">Submit your initial purchase offer on the note asset.</p>
+        
+        <div class="bidding-box">
+          <div class="bidding-messages" id="chat-messages-container">
+            <div class="message-bubble broker">
+              Hello! I'm the Deal Manager assigned to this note. Submit your offer amount and I'll request immediate verification from the seller.
+              <span class="message-meta">Deal Broker • Just now</span>
+            </div>
+          </div>
+          
+          <div class="bidding-input-area">
+            <div class="input-group" style="flex-grow: 1;">
+              <span class="input-prefix" id="bid-input-prefix">$</span>
+              <input type="number" id="user-bid-input" class="input-field" placeholder="Enter bid amount...">
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="sendBiddingMsg()">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+        <!-- Buyer Criteria Modal -->
+    <div class="modal-overlay" id="buyer-criteria-modal" style="z-index: 3100; display: none;">
+      <div class="modal-content" style="max-width: 760px; width: 95%; max-height: 90vh; overflow-y: auto; padding: 36px;">
+        <button class="modal-close" onclick="closeBuyerCriteriaModal()">&times;</button>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px;">
+          <div style="background: var(--primary); border-radius: 10px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#1a1a1a"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div>
+            <h3 style="margin: 0; font-size: 1.3rem; font-family: var(--font-header);">My Note Buying Criteria</h3>
+            <p style="margin: 0; font-size: 0.82rem; color: var(--text-secondary);">Set your preferences and get auto-notified when a matching note is listed.</p>
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 20px 0;">
+
+        <form id="buyer-criteria-form" onsubmit="saveBuyerCriteria(event)">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+
+            <div class="form-group">
+              <label class="form-label" for="bc-state">State (US)</label>
+              <input type="text" id="bc-state" class="input-field" placeholder="e.g. Texas, CA, Florida">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bc-performance">Note Performance</label>
+              <select id="bc-performance" class="filter-select">
+                <option value="any">Any</option>
+                <option value="performing">Performing</option>
+                <option value="non-performing">Non-Performing</option>
+                <option value="both">Both</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bc-prop-type">Property Type</label>
+              <select id="bc-prop-type" class="filter-select">
+                <option value="any">All Types</option>
+                <option value="Residential">Residential</option>
+                <option value="Commercial">Commercial</option>
+                <option value="Land">Land</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bc-lien">Lien Position</label>
+              <select id="bc-lien" class="filter-select">
+                <option value="any">Any</option>
+                <option value="1st">1st Lien</option>
+                <option value="2nd">2nd Lien</option>
+                <option value="both">Both</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bc-occupancy">Occupancy</label>
+              <select id="bc-occupancy" class="filter-select">
+                <option value="any">Any</option>
+                <option value="owner-occupied">Owner Occupied</option>
+                <option value="rental">Rental</option>
+                <option value="both">Both</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bc-balloon">Balloon Payment</label>
+              <select id="bc-balloon" class="filter-select">
+                <option value="any">None / Any</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bc-purchase-type">Purchase Type</label>
+              <select id="bc-purchase-type" class="filter-select">
+                <option value="any">Any</option>
+                <option value="single">Single Notes</option>
+                <option value="pools">Pools</option>
+                <option value="both">Both</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bc-upb">UPB Range</label>
+              <select id="bc-upb" class="filter-select">
+                <option value="any">Any</option>
+                <option value="50k-100k">$50k – $100k</option>
+                <option value="100k-1m">$100k – $1M</option>
+                <option value="above-1m">Above $1M</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bc-seasoning">Seasoning</label>
+              <select id="bc-seasoning" class="filter-select">
+                <option value="any">None / Any</option>
+                <option value="1month">1 Month</option>
+                <option value="3months">3 Months</option>
+                <option value="6months">6 Months</option>
+                <option value="12months">12 Months</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="form-group" style="margin-top: 16px;">
+            <label class="form-label" for="bc-comments">Additional Comments / Requirements</label>
+            <textarea id="bc-comments" class="input-field" rows="3" placeholder="Any specific requirements, preferred IRR, note types, geographic focus, etc." style="resize: vertical; min-height: 80px;"></textarea>
+          </div>
+
+          <div id="buyer-criteria-saved-banner" style="display:none; background: rgba(16,185,129,0.12); border: 1px solid #10b981; border-radius: 8px; padding: 10px 16px; margin-top: 12px; font-size: 0.85rem; color: #065f46; font-weight: 600;">
+            ✔ Your criteria has been saved! You will receive email notifications when matching notes are listed.
+          </div>
+
+          <div style="display: flex; gap: 12px; margin-top: 24px;">
+            <button type="submit" class="btn btn-primary" style="flex: 1;">💾 Save My Criteria</button>
+            <button type="button" class="btn btn-secondary" onclick="clearBuyerCriteria()" style="flex: 1;">🗑 Clear Criteria</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TERMS & SIGNATURE MODAL -->
+    <div class="modal-overlay" id="terms-modal" style="z-index: 3000;">
+      <div class="modal-content" style="max-width: 500px; padding: 24px; border-radius: var(--radius-md); box-shadow: var(--glass-shadow); position: relative; background: var(--bg-surface);">
+        <h3 style="font-family: var(--font-header); margin-bottom: 12px; font-size: 1.3rem; text-align: center; color: var(--primary); font-weight: 700;">Terms of Use & Compliance Signature</h3>
+        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 16px; text-align: center; line-height: 1.4;">
+          Please review the compliance rules for your role and sign below to proceed with registration.
+        </p>
+
+        <!-- Dynamic Terms Content Container -->
+        <div id="terms-text-container" style="max-height: 220px; overflow-y: auto; padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.82rem; line-height: 1.6; background: rgba(0,0,0,0.02); margin-bottom: 16px; color: var(--text-main);">
+          <!-- Loaded dynamically -->
+        </div>
+
+        <form id="terms-modal-form" onsubmit="handleTermsSubmit(event)">
+          <!-- Checkbox -->
+          <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 16px;">
+            <input type="checkbox" id="terms-agree-checkbox" required style="margin-top: 3px; cursor: pointer; width: 16px; height: 16px;">
+            <label for="terms-agree-checkbox" style="font-size: 0.82rem; color: var(--text-secondary); cursor: pointer; user-select: none; line-height: 1.4;">
+              I have read, understood, and agree to follow all compliance terms listed above.
+            </label>
+          </div>
+
+          <!-- Digital Signature Input -->
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label class="form-label" for="terms-signature-input" id="terms-signature-label" style="font-weight: 600; font-size: 0.82rem; color: var(--text-main);">Digital Signature (Type your Full Name to sign) *</label>
+            <input type="text" id="terms-signature-input" class="input-field" placeholder="Type name exactly..." required style="font-family: var(--font-header); font-weight: 600; font-size: 0.9rem; padding: 8px 12px; border-radius: var(--radius-sm);">
+            <span id="terms-signature-error" style="color: var(--color-danger); font-size: 0.75rem; display: none; margin-top: 4px; font-weight: 600;">Signature must exactly match your Full Name.</span>
+          </div>
+
+          <!-- Buttons -->
+          <div style="display: flex; gap: 12px;">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('terms-modal')" style="flex: 1; padding: 10px; font-size: 0.85rem; font-weight: 600;">Cancel</button>
+            <button type="submit" class="btn btn-primary" style="flex: 1; padding: 10px; font-size: 0.85rem; font-weight: 600;">Accept & Sign</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- USER LOGIN MODAL (PUBLIC ONLY) -->
+    <div class="modal-overlay" id="login-modal">
+      <div class="modal-content" style="max-width: 480px; padding: 36px; border-radius: var(--radius-md); box-shadow: var(--glass-shadow); position: relative;">
+        <button class="modal-close" onclick="closeModal('login-modal')">&times;</button>
+        
+        <!-- Auth Tabs -->
+        <div id="auth-tabs-container" style="display: flex; gap: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+          <span id="auth-tab-login" onclick="setAuthMode('login')" style="cursor: pointer; font-weight: 700; color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 8px; font-size: 0.95rem; font-family: var(--font-header); transition: all 0.2s;">Sign In</span>
+          <span id="auth-tab-register" onclick="setAuthMode('register')" style="cursor: pointer; font-weight: 600; color: var(--text-secondary); padding-bottom: 8px; font-size: 0.95rem; font-family: var(--font-header); transition: all 0.2s;">Create Account</span>
+        </div>
+
+        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 20px;" id="login-modal-sub">
+          Please sign in to unlock your investment profile, listing wizard, and bidding logs.
+        </p>
+        
+        <form id="login-modal-form" onsubmit="handleAuthSubmit(event)">
+          <!-- Registration Name Field (hidden by default) -->
+          <div class="form-group" id="auth-group-name" style="display: none;">
+            <label class="form-label" for="login-name">Full Name *</label>
+            <input type="text" id="login-name" class="input-field" placeholder="John Doe">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address *</label>
+            <input type="email" id="login-email" class="input-field" placeholder="buyer@example.com" required>
+          </div>
+          
+          <div class="form-group" id="auth-group-pass" style="margin-bottom: 16px;">
+            <label class="form-label" for="login-pass">Password *</label>
+            <input type="password" id="login-pass" class="input-field" placeholder="••••••••" minlength="6" required>
+          </div>
+
+          <!-- Registration Role Dropdown (hidden by default) -->
+          <div class="form-group" id="auth-group-role" style="display: none; margin-bottom: 20px;">
+            <label class="form-label" for="login-role">Account Type *</label>
+            <select id="login-role" class="filter-select">
+              <option value="Buyer">Buyer / Investment Mandate</option>
+              <option value="Seller">Seller / Mortgage Note Owner</option>
+              <option value="Broker">Broker / Intermediary Agent</option>
+            </select>
+          </div>
+          
+          <!-- Registration Terms Checkbox -->
+          <div id="auth-terms-checkbox-container" style="display: none; align-items: flex-start; gap: 10px; margin-bottom: 16px;">
+            <input type="checkbox" id="register-terms-agree" style="margin-top: 3px; cursor: pointer; width: 16px; height: 16px;" onclick="handleTermsCheckboxClick(event)">
+            <label for="register-terms-agree" style="font-size: 0.82rem; color: var(--text-secondary); cursor: pointer; user-select: none; line-height: 1.4;">
+              I agree to the <span onclick="triggerTermsModal(event)" style="color: var(--primary); font-weight: 600; text-decoration: underline; cursor: pointer;">Compliance Terms of Use &amp; Digital Signature</span> *
+            </label>
+          </div>
+          <button type="submit" id="auth-submit-btn" class="btn btn-primary" style="width: 100%; margin-top: 12px;">Sign In</button>
+          <div id="auth-forgot-pass" style="text-align: center; margin-top: 15px;">
+            <a href="#" onclick="handleForgotPassword(); return false;" style="font-size: 0.85rem; color: var(--primary); text-decoration: none; font-weight: 600;">Forgot Password?</a>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>

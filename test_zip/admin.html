@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoteCentral - Secure Admin Console</title>
+  <meta name="description" content="NoteCentral Security-Authorized Moderation Console & Transaction Desk.">
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+</head>
+<body>
+
+  <div class="app-container" style="display: flex; flex-direction: column; min-height: 100vh;">
+    
+    <!-- ADMIN CONSOLE HEADER (Visible only when authenticated) -->
+    <header class="header" id="admin-header" style="display: none; height: 80px; flex-shrink: 0; background-color: var(--bg-card); border-bottom: 1px solid var(--border-color); z-index: 100;">
+      <div class="container navbar" style="height: 100%; display: flex; justify-content: space-between; align-items: center;">
+        <div class="logo">
+          <div class="logo-icon">N</div>
+          NoteCentral <span style="font-size: 0.72rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; background: var(--primary-gradient); padding: 3px 8px; border-radius: 4px; color: white; margin-left: 8px; box-shadow: var(--glow-shadow-blue);">Console</span>
+        </div>
+        
+        <div class="nav-cta" style="display: flex; align-items: center; gap: 20px;">
+          <a href="index.html" class="nav-link" style="text-decoration: none; font-weight: 600; font-family: var(--font-header); font-size: 0.9rem; color: var(--text-secondary);">Public Site</a>
+          <span class="nav-link" onclick="handleLogout()" style="font-weight: 600; font-family: var(--font-header); font-size: 0.9rem; color: var(--color-danger); cursor: pointer;">Sign Out</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content" style="flex: 1; display: flex; flex-direction: column;">
+      
+      <!-- ================= ADMIN STANDALONE LOGIN VIEW ================= -->
+      <section id="admin-portal-view" class="view-panel" style="display: none; flex: 1; align-items: center; justify-content: center; padding: 40px 16px; min-height: 80vh;">
+        <div class="card-glass" style="max-width: 420px; width: 100%; padding: 40px; box-shadow: var(--shadow-lg); border-radius: var(--radius-md);">
+          <div style="text-align: center; margin-bottom: 24px;">
+            <div style="width: 48px; height: 48px; background: var(--primary-gradient); border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.5rem; margin-bottom: 12px; box-shadow: var(--glow-shadow-blue);">N</div>
+            <h2 style="font-family: var(--font-header); font-size: 1.5rem; color: var(--text-main);">NoteCentral Console</h2>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 6px;">Secure Admin Sign In</p>
+          </div>
+
+          <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 20px; text-align: center; line-height: 1.5;">
+            This terminal is strictly for authorized moderators to manage NoteCentral assets.
+          </p>
+
+          <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+            <div class="form-group" style="margin-bottom: 16px;">
+              <label class="form-label" for="admin-email">Admin Email *</label>
+              <input type="email" id="admin-email" class="input-field" placeholder="Email address..." required>
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 24px;">
+              <label class="form-label" for="admin-pass">Password *</label>
+              <input type="password" id="admin-pass" class="input-field" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Access Console</button>
+            <div style="text-align: center; margin-top: 16px;">
+              <a href="#" onclick="alert('Please contact the IT department to reset your admin password.'); return false;" style="font-size: 0.82rem; color: var(--primary); text-decoration: none; font-weight: 600; margin-right: 15px;">Forgot Password?</a>
+              <a href="index.html" style="font-size: 0.82rem; color: var(--text-secondary); text-decoration: none; font-weight: 600;">Return to Public Site</a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= ADMIN CONSOLE VIEW ================= -->
+      <section id="admin-view" class="view-panel" style="display: none; height: calc(100vh - 80px); min-height: 600px;">
+        <div class="admin-dashboard-container" style="height: 100%; border-top: none;">
+          
+          <!-- LEFT SIDEBAR: FEEDS -->
+          <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+              <h3>Workspace Feed</h3>
+              <p>Moderate assets and negotiations</p>
+            </div>
+            
+            <!-- Feed Tab Selectors -->
+            <div class="admin-feed-tabs">
+              <span class="feed-tab active" id="admin-tab-pending" onclick="setAdminTab('pending')">Pending (<span id="count-pending">0</span>)</span>
+              <span class="feed-tab" id="admin-tab-active" onclick="setAdminTab('active')">Active (<span id="count-active">0</span>)</span>
+              <span class="feed-tab" id="admin-tab-negotiations" onclick="setAdminTab('negotiations')">Bids (<span id="count-negotiations">0</span>)</span>
+            </div>
+            
+            <!-- Search bar -->
+            <div style="padding: 12px 16px; border-bottom: 1px solid var(--border-color);">
+              <input type="text" id="admin-feed-search" class="input-field" placeholder="Search address, user..." oninput="filterAdminFeed()" style="font-size: 0.85rem; padding: 8px 12px;">
+            </div>
+            
+            <!-- Feed scroll list -->
+            <div class="admin-feed-list" id="admin-feed-list-container">
+              <!-- Rendered via JS -->
+            </div>
+          </aside>
+          
+          <!-- RIGHT PANEL: WORKSPACE DETAILS -->
+          <main class="admin-workspace" id="admin-workspace-detail">
+            <!-- Empty state when no item is selected -->
+            <div class="workspace-empty-state" id="admin-workspace-empty">
+              <div style="font-size: 3rem; color: var(--text-muted); margin-bottom: 16px;">🔍</div>
+              <h4>Select a Feed Item</h4>
+              <p>Choose an item from the left feed catalog to inspect assets, timeline events, documentations, and closing metrics.</p>
+            </div>
+            
+            <!-- Detail Workspace Card (shown when item is selected) -->
+            <div class="workspace-detail-card" id="admin-workspace-card" style="display: none;">
+              <!-- Dynamic content injected here by JS -->
+            </div>
+          </main>
+          
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
